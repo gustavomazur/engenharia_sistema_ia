@@ -9,6 +9,7 @@
     "web:preview": "pnpm --filter web preview",
     "web:lint": "pnpm --filter web lint",
     "web:test": "pnpm --filter web test",
+    "web:test:a11y": "pnpm --filter web test:a11y",
     "api:dev": "pnpm --filter api start:dev",
     "api:build": "pnpm --filter api build",
     "api:start": "pnpm --filter api start:prod",

@@ -15,20 +15,22 @@ export function LoginPage() {
 
   return (
     <AuthTemplate
-      bannerSrc="/banner-login.png"
-      bannerAlt="Pessoa sorrindo enquanto programa em um ambiente com telas iluminadas em verde"
+      banner={{
+        name: 'login',
+        alt: 'Pessoa sorrindo enquanto programa em um ambiente com telas iluminadas em verde',
+        position: '52% center',
+      }}
       title="Login"
+      metaDescription="Entre na sua conta Code Connect para acessar a comunidade de desenvolvedores."
       subtitle="Boas-vindas! Faça seu login."
+      social={<SocialLogin onSelect={handleSocialLogin} />}
       footer={
-        <>
-          <SocialLogin onSelect={handleSocialLogin} />
-          <AuthFooterLink
-            prompt="Ainda não tem conta?"
-            linkLabel="Crie seu cadastro!"
-            to="/cadastro"
-            icon="clipboard"
-          />
-        </>
+        <AuthFooterLink
+          prompt="Ainda não tem conta?"
+          linkLabel="Crie seu cadastro!"
+          to="/cadastro"
+          icon="clipboard"
+        />
       }
     >
       <LoginForm onSubmit={handleLogin} />

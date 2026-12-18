@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Button } from './Button'
+import { checkA11y } from '../../../test/axe'
 
 describe('Button', () => {
   it('renderiza o texto e é do tipo button por padrão', () => {
@@ -30,5 +31,15 @@ describe('Button', () => {
   it('renderiza o ícone informado', () => {
     render(<Button icon={<span data-testid="icone" />}>Login</Button>)
     expect(screen.getByTestId('icone')).toBeInTheDocument()
+  })
+
+  it('não tem violações do WCAG AA (com ícone e desabilitado)', async () => {
+    const { container } = render(
+      <>
+        <Button icon={<svg aria-hidden="true" />}>Login</Button>
+        <Button disabled>Cadastrar</Button>
+      </>,
+    )
+    expect(await checkA11y(container)).toHaveNoViolations()
   })
 })

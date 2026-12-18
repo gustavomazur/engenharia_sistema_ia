@@ -22,3 +22,9 @@ Thumbs.db
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Lighthouse reports
+Lighthouse*.json
+
+# Local planning notes
+plans/

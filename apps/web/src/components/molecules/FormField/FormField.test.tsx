@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { FormField } from './FormField'
+import { checkA11y } from '../../../test/axe'
 
 describe('FormField', () => {
   it('associa o rótulo ao campo e aceita digitação', async () => {
@@ -20,5 +21,15 @@ describe('FormField', () => {
   it('não exibe erro quando não há mensagem', () => {
     render(<FormField label="Senha" />)
     expect(screen.getByLabelText('Senha')).not.toHaveAttribute('aria-invalid')
+  })
+
+  it('não tem violações do WCAG AA (normal e com erro)', async () => {
+    const { container } = render(
+      <>
+        <FormField label="Email ou usuário" placeholder="usuario123" />
+        <FormField label="Senha" type="password" error="Informe a senha" />
+      </>,
+    )
+    expect(await checkA11y(container)).toHaveNoViolations()
   })
 })

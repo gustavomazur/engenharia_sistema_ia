@@ -83,7 +83,7 @@ export function LoginForm({
         type="submit"
         disabled={isSubmitting}
         icon={<Icon name="arrow-right" />}
-        className="mt-6"
+        className="mt-4"
       >
         Login
       </Button>

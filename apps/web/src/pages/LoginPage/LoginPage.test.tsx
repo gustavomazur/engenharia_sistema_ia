@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { LoginPage } from './LoginPage'
+import { checkA11y } from '../../test/axe'
 
 describe('LoginPage', () => {
   function renderPage() {
@@ -18,8 +19,9 @@ describe('LoginPage', () => {
     expect(screen.getByText('Boas-vindas! Faça seu login.')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /programa/ })).toHaveAttribute(
       'src',
-      '/banner-login.png',
+      '/banners/login-1008.webp',
     )
+    expect(document.title).toBe('Login | Code Connect')
     expect(screen.getByRole('button', { name: 'Github' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Crie seu cadastro!' })).toHaveAttribute(
       'href',
@@ -37,5 +39,13 @@ describe('LoginPage', () => {
 
     expect(info).toHaveBeenCalledWith('login', { identifier: 'usuario123', remember: false })
     info.mockRestore()
+  })
+
+  it('não tem violações do WCAG AA (inicial e com erros de validação)', async () => {
+    renderPage()
+    expect(await checkA11y(document.body)).toHaveNoViolations()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Login' }))
+    expect(await checkA11y(document.body)).toHaveNoViolations()
   })
 })

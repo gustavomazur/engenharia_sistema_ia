@@ -3,15 +3,25 @@
 @theme {
   --font-sans: "Prompt", ui-sans-serif, system-ui, sans-serif;
 
-  --color-page: #01080e;
-  --color-surface: #171d1f;
-  --color-input: #888888;
-  --color-primary: #81fe88;
-  --color-primary-hover: #a6ffab;
-  --color-offwhite: #e1e1e1;
-  --color-muted: #bcbcbc;
-  --color-decoration: #0b1a1c;
-  --color-danger: #ff8a8a;
+  /* Paleta do projeto (estilos de cor do Figma "Code Connect"). */
+  --color-graphite: #00090e; /* Grafite */
+  --color-gray-dark: #171d1f; /* Cinza Escuro */
+  --color-gray-medium: #888888; /* Cinza médio */
+  --color-offwhite: #e1e1e1; /* Offwhite */
+  --color-green-highlight: #81fe88; /* Verde destaque */
+  --color-green-highlight-light: #a6ffab; /* hover do verde destaque (fora do Figma) */
+  --color-green-petroleum: #132e35; /* Verde petróleo */
+  --color-red-light: #ff8a8a; /* mensagens de erro (fora do Figma) */
+
+  /* Tokens semânticos: use estes nos componentes. */
+  --color-page: var(--color-graphite);
+  --color-surface: var(--color-gray-dark);
+  --color-field: var(--color-gray-medium);
+  --color-muted: var(--color-gray-medium);
+  --color-primary: var(--color-green-highlight);
+  --color-primary-hover: var(--color-green-highlight-light);
+  --color-on-primary: var(--color-green-petroleum);
+  --color-danger: var(--color-red-light);
 }
 
 @layer base {

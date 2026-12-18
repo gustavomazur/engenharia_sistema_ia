@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { LoginForm } from './LoginForm'
+import { checkA11y } from '../../../test/axe'
 
 function renderForm(onSubmit = vi.fn()) {
   render(
@@ -44,5 +45,13 @@ describe('LoginForm', () => {
       'href',
       '/recuperar-senha',
     )
+  })
+
+  it('não tem violações do WCAG AA (inicial e com erros de validação)', async () => {
+    renderForm()
+    expect(await checkA11y(document.body)).toHaveNoViolations()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Login' }))
+    expect(await checkA11y(document.body)).toHaveNoViolations()
   })
 })

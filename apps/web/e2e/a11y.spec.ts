@@ -21,6 +21,7 @@ type PageUnderTest = {
 
 const pages: PageUnderTest[] = [
   { name: 'Login', path: '/login', titleKeyword: 'Login', submitLabel: 'Login' },
+  { name: 'Cadastro', path: '/cadastro', titleKeyword: 'Cadastro', submitLabel: 'Cadastrar' },
 ]
 
 async function expectNoAxeViolations(page: Page, testInfo: TestInfo, label: string) {

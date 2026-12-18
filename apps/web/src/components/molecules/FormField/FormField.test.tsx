@@ -16,6 +16,7 @@ describe('FormField', () => {
     const input = screen.getByLabelText('Senha')
     expect(input).toHaveAttribute('aria-invalid', 'true')
     expect(input).toHaveAccessibleDescription('Informe a senha')
+    expect(screen.getByRole('alert')).toHaveTextContent('Informe a senha')
   })
 
   it('não exibe erro quando não há mensagem', () => {
